@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Sales Leaderboard</h1>
+            <p class="subtitle">Top performing SDRs this month</p>
+        </header>
+
+        <div class="leaderboard-container">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading leaderboard data...</p>
+            </div>
+
+            <div class="error-message" id="error" style="display: none;">
+                <p>Unable to load CSV data. Please ensure 'sdr-data.csv' exists in the same folder.</p>
+            </div>
+
+            <div class="leaderboard" id="leaderboard" style="display: none;">
+                <div class="table-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th class="rank-col">Rank</th>
+                                <th class="name-col">SDR Name</th>
+                                <th class="metric-col">Conversations</th>
+                                <th class="metric-col">Pitches</th>
+                                <th class="metric-col">Meetings</th>
+                                <th class="score-col">Total Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p class="scoring-info">
+                Scoring: Conversations (1pt) • Pitches (3pts) • Meetings Booked (5pts)
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
